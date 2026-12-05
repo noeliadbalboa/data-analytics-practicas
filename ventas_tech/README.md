@@ -62,7 +62,6 @@ ventas_tech/
 
 - **SQL Server** (T-SQL): motor de base de datos y lenguaje de consulta.
 - **SQL Server Management Studio (SSMS)** o **Azure Data Studio**: ejecución de los scripts.
-- **Power BI**: visualización posterior de los datos (el resultado de la vista base se usa como fuente).
 - **Git y GitHub**: control de versiones y publicación del proyecto.
 
 ## Cómo ejecutar los scripts
@@ -82,21 +81,11 @@ ventas_tech/
 
 2. **Abrir el script de creación** en SSMS (`Archivo > Abrir > Archivo`).
 
-3. **Crear la base de datos y seleccionarla.** Ejecutar primero:
-   ```sql
-   IF DB_ID('TechStore') IS NULL
-       CREATE DATABASE TechStore;
-   GO
-   USE TechStore;
-   GO
-   ```
-   Sin el `USE TechStore;`, las tablas se crearían en la base que esté activa (por ejemplo, `master`).
+3. **Ejecutar el script** (secciones 1 a 4). Es repetible: las tablas se eliminan y se vuelven a crear en cada ejecución, por lo que no se duplican datos.
 
-4. **Ejecutar el resto del script** (secciones 1 a 4). Es repetible: las tablas se eliminan y se vuelven a crear en cada ejecución, por lo que no se duplican datos.
+4. **Verificar la carga.** Las consultas de validación deben devolver 4, 5, 6 y 10 filas respectivamente.
 
-5. **Verificar la carga.** Las consultas de validación deben devolver 4, 5, 6 y 10 filas respectivamente.
-
-6. **Ejecutar las consultas de análisis** abriendo cada archivo `.sql` y presionando `F5` (con `TechStore` como base activa).
+5. **Ejecutar las consultas de análisis** abriendo cada archivo `.sql` y presionando `F5` (con `TechStore` como base activa).
 
 ### Resultados esperados
 
@@ -105,9 +94,11 @@ ventas_tech/
 
 ## Hallazgos principales
 
-1. **Concentración:** Laptop Pro 15 y Monitor 4K suman el 77 % de la facturación con el 21 % de las unidades.
-2. **Volumen vs. facturación:** el Mouse Inalámbrico es el más vendido en unidades (13), pero aporta apenas el 5,6 % de la facturación.
-3. **Ticket promedio:** una sola venta (2 laptops) pesa el 37 % del total; la mediana (385) describe mejor la venta típica que el promedio (644,40).
+| Hallazgo | Implicancia | Acción propuesta | Métrica de seguimiento |
+|---|---|---|---|
+| Laptop Pro 15 y Monitor 4K suman el 77 % de la facturación con el 21 % de las unidades | Dependencia de dos productos | Armar paquetes laptop + monitor + accesorio para vender más por cliente | % de facturación de ambos productos (hoy 77 %) |
+| El Mouse Inalámbrico es el más vendido (13 unidades, 45 % del volumen) pero aporta el 5,6 % de la facturación | Accesorio de alto volumen y bajo aporte por sí solo | Ofrecerlo como complemento en las ventas de equipos | % de pedidos de laptop o monitor que incluyen un accesorio |
+| Una sola venta (2 laptops) pesa el 37 % del total; la mediana (385) está lejos del promedio (644,40) | El promedio sobreestima la venta típica | Fijar metas sobre el ticket segmentado (equipos vs. accesorios) o la mediana | Mediana y ticket promedio por segmento |
 
 > Con 10 ventas en 11 días, estos patrones son orientativos. Deben validarse con un período más largo.
 
